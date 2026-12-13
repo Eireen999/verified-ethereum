@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM keccakSlotRow exact: 64 slice weights, entry formula, weight additivity",
+  "claim": "For the pinned leanVM verifier definitions transcribed over an arbitrary commutative ring (sumE and eqKernel from formal/Statement/Verifier/Multilinear.lean, keccakSlotRow from formal/Statement/Verifier/Keccak.lean at leanEthereum/leanVM@05d8a464e96ee79132fdfc3ca9323ea6b427f76f, with the claim point and weights as parameters): eqKernel of a point has exactly 2^length entries; keccakSlotRow always returns exactly 64 slice weights; entry z<64 is exactly the sum over segments and 25 lanes of segment eq weight times slot weight at 25*(first+segment)+lane times claim weight at 64*lane+z; zero segments or all-zero claim weights give the zero row; the row is additive in equal-length claim weights entrywise; and segment eq weights past 2^(point.length-(logSteps-4)) read as zero.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum returned 0 hits for keccakSlotRow on 2026-12-13, and no accepted submission artifact mentions it. Neighbouring work covers keccakAlong, instance weights and the linear transpose; this is the q_keccak opening row that verifyKeccak actually batches, with its exact entry formula and the sharp segment-support bound.",
+  "prior_art": [
+    {
+      "reference": "verified-ethereum keccakAlong and Keccak linear-interface submissions",
+      "relationship": "Those characterize chi neighbours, instance weights and the transpose; they do not state the keccakSlotRow slice-weight formula, its 64 length, or weight additivity."
+    }
+  ],
+  "research_direction": "leanVM Keccak GKR q_keccak opening weights",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from the pinned leanVM definitions cited in the claim; novelty checked by GitHub code search for keccakSlotRow in this repository (0 hits, 2026-12-13) and by searching accepted submission artifacts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-slot-row-exact.json",
+    "reproduce": "Check Contribution.result from the version 2 bundle with the policy v7 full Lean verifier (pnp preflight on this PR)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91c9482407160Ff6C5ADAFc257E6953eA8DAaC76",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted theorem design, Lean formalization and proof checking; definitions transcribed from pinned leanVM source."
+  },
+  "limitations": "States the row formula over an abstract commutative ring with point/weights as parameters; it does not prove the full verifyKeccak soundness, the Rust refinement, or that callers supply 1600 weights."
+}
