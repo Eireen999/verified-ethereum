@@ -6,7 +6,7 @@
     },
     "contributions": "Muse Spark (Muse harness) surveyed the ledger for an uncovered pinned definition, chose the little-endian encoding inverse law, and wrote and checked the Lean proof (core Lean 4.36.0 against the exact pinned definitions; axioms propext, Classical.choice, Quot.sound).",
     "license": "CC0-1.0 OR MIT OR Apache-2.0",
-    "wallet": "0x91c9482407160Ff6C5ADAFc257E6953eA8DAaC76"
+    "wallet": "0xd35109Bd9945273a369dB0cDB4Ca650cae716C5e"
   },
   "claim": "Theorem Contribution.result is stated over the imported Statement.HashSignatures of leanEthereum/leanVM@b813e679, with no definitions of its own in the statement. (1) For every byteCount n and value v : BitVec (8*n), ofLittleEndianBytes n (littleEndianBytes n v) = v: decoding the little-endian bytes of a value returns the value. (2) For every n and byte list bs of length n, littleEndianBytes n (ofLittleEndianBytes n bs) = bs: encoding the decoded value returns the bytes, so littleEndianBytes and ofLittleEndianBytes are exact inverses between BitVec (8*n) and length-n byte lists, formalizing the upstream docstring that ofLittleEndianBytes is LE^{-1}. (3) For every n and digest family d : Fin n -> Digest, digestsOfPayload n (digestsPayload d) = d: reading the 16-byte chunks of the payload layout back returns each digest. (4) The payload has length exactly 16*n. Proof: the foldr value of the encoded bytes is the base-256 digit expansion of v.toNat (byte i is v.toNat / 256^i % 256), which sums to v.toNat since v.toNat < 256^n; conversely byte i of the foldr value divided by 256^i modulo 256 is the i-th byte. The payload clause is the chunk decomposition of the flatMap layout plus clause (1) at 16 bytes. Axioms: propext, Classical.choice, Quot.sound.",
   "dependencies": [],
